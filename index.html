@@ -168,18 +168,11 @@ body.tab-hidden *,body.tab-hidden *:before,body.tab-hidden *:after{animation-pla
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 
-/* صفحه انتظار هنگام بارگذاری سایت */
-#startupLoader{position:fixed;inset:0;z-index:100000;background:linear-gradient(145deg,#17324d,#236f70 62%,#e47745);display:flex;align-items:center;justify-content:center;padding:24px;color:#fff;text-align:center;transition:opacity .45s ease,visibility .45s ease}
-#startupLoader.loader-hidden{opacity:0;visibility:hidden;pointer-events:none}
-.startup-box{width:min(92vw,420px);padding:30px 22px;border:1px solid #ffffff55;border-radius:26px;background:#ffffff16;box-shadow:0 18px 55px #071d2b44;backdrop-filter:blur(8px)}
-.startup-mark{width:76px;height:76px;border-radius:23px;margin:0 auto 15px;display:grid;place-items:center;background:#fff;color:#236f70;font-size:2.4rem;box-shadow:0 8px 22px #092b3344;animation:loaderBob 1.8s ease-in-out infinite}
-.startup-title{font-size:1.15rem;font-weight:bold}.startup-sub{color:#e2f1ef;font-size:.92rem;margin:8px 0 18px}.startup-track{height:9px;border-radius:20px;background:#ffffff44;overflow:hidden}.startup-progress{height:100%;width:35%;border-radius:20px;background:#f4d58c;animation:loaderMove 1.35s ease-in-out infinite}.startup-wait{margin-top:14px;font-weight:bold}.startup-time{font-size:.8rem;color:#e2f1ef;margin-top:4px}
-@keyframes loaderMove{0%{transform:translateX(220%)}100%{transform:translateX(-300%)}}@keyframes loaderBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 /* ابزار تحلیل متن */
 .analyzer-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}.analyzer-stat{background:#f0f8f6;border:1px solid #d5e9e3;border-radius:14px;padding:11px;text-align:center}.analyzer-stat b{display:block;font-size:1.35rem;color:#236f70}.analyzer-stat span{font-size:.82rem;color:#667c86}.analyzer-section{margin-top:14px;padding:13px;border:1px solid #dce9e7;border-radius:15px;background:#fbfefd}.analyzer-section h3{margin:0 0 8px;color:#236f70}.analyzer-chips{display:flex;gap:7px;flex-wrap:wrap}.analyzer-chip{display:inline-block;background:#e8f3f1;color:#214e56;border:1px solid #d1e5e1;border-radius:999px;padding:5px 10px;font-size:.9rem}.analyzer-chip.verb{background:#fff0e7;border-color:#f1d0bb;color:#9a4e2c}.analyzer-chip.pronoun{background:#eef0ff;border-color:#d8dcff;color:#4c559b}.analyzer-chip.unknown{background:#fff7e8;border-color:#f1dfb8;color:#765522}.analyzer-table{width:100%;border-collapse:collapse}.analyzer-table th,.analyzer-table td{padding:8px;border-bottom:1px solid #e3ece9;text-align:right}.analyzer-table th{color:#236f70;background:#f0f8f6}.analyzer-empty{color:#718096;font-size:.9rem}
-@media(max-width:420px){.startup-box{padding:25px 16px}.analyzer-stats{gap:7px}.analyzer-stat{padding:9px 5px}}
+@media(max-width:420px){.analyzer-stats{gap:7px}.analyzer-stat{padding:9px 5px}}
 
-</style></head><body><div id="startupLoader" role="status" aria-live="polite"><div class="startup-box"><div class="startup-mark">ع</div><div class="startup-title">ماجراجویی در دنیای زبان عربی</div><div class="startup-sub">در حال آماده‌سازی درس‌ها و ابزارهای آموزشی...</div><div class="startup-track"><div class="startup-progress"></div></div><div class="startup-wait" id="startupWaitText">لطفاً کمی صبر کنید؛ برنامه در حال بارگذاری است.</div><div class="startup-time" id="startupElapsed">زمان انتظار: ۰ ثانیه</div></div></div><div id="mistakeToast" class="mistake-toast" role="status" aria-live="polite"><span id="mistakeToastText"></span><button id="mistakeToastOpen" class="mistake-toast-action" type="button" onclick="openMistakes()">📖 ورود به دفتر اشتباهات</button></div>
+</style></head><body><div id="mistakeToast" class="mistake-toast" role="status" aria-live="polite"><span id="mistakeToastText"></span><button id="mistakeToastOpen" class="mistake-toast-action" type="button" onclick="openMistakes()">📖 ورود به دفتر اشتباهات</button></div>
 <div id="drawerShade" class="drawer-shade hidden" onclick="closeDrawer()"></div>
 <aside id="appDrawer" class="app-drawer" aria-label="منوی برنامه" aria-hidden="true">
  <div class="drawer-head"><button class="drawer-close" onclick="closeDrawer()" aria-label="بستن">×</button><div class="profile-avatar" id="drawerAvatar">👤</div><div><b id="drawerUser">کاربر</b><small>حساب محلی این دستگاه</small></div></div>
@@ -973,25 +966,5 @@ function taChips(arr,cls){if(!arr.length)return '<span class="analyzer-empty">م
 function runTextAnalyzer(){const raw=$('textAnalyzerInput').value.trim(),status=$('textAnalyzerStatus'),out=$('textAnalyzerOutput');if(!raw){status.textContent='اول یک متن عربی وارد کن.';out.classList.add('hidden');return}if(!/[\u0621-\u064A]/.test(raw)){status.textContent='متنی که وارد کردی حروف عربی ندارد.';out.classList.add('hidden');return}const tokens=taTokenize(raw),norms=tokens.map(taNorm),freq={};norms.forEach(n=>freq[n]=(freq[n]||0)+1);const rows=tokens.map((w,i)=>({w,n:norms[i],type:taClassify(w)}));const verbs=[...new Set(rows.filter(x=>x.type==='فعل'||x.type==='احتمالاً فعل').map(x=>x.w))],pronouns=[...new Set(rows.filter(x=>x.type==='ضمیر').map(x=>x.w))],nouns=[...new Set(rows.filter(x=>x.type==='اسم'||x.type==='اسمِ احتمالی').map(x=>x.w))],unknown=[...new Set(rows.filter(x=>x.type==='نیازمند بررسی').map(x=>x.w))],repeats=Object.entries(freq).filter(([k,v])=>v>1).sort((a,b)=>b[1]-a[1]);const typeLabel=t=>t==='احتمالاً فعل'?'احتمال فعل':t;const table='<div class="tablewrap"><table class="analyzer-table"><thead><tr><th>کلمه</th><th>تشخیص الگوریتم</th><th>تکرار</th></tr></thead><tbody>'+rows.map(x=>'<tr><td dir="rtl"><b>'+taEsc(x.w)+'</b></td><td>'+taEsc(typeLabel(x.type))+'</td><td>'+freq[x.n]+'</td></tr>').join('')+'</tbody></table></div>';out.innerHTML='<div class="analyzer-stats"><div class="analyzer-stat"><b>'+tokens.length+'</b><span>تعداد واژه‌ها</span></div><div class="analyzer-stat"><b>'+taCountSentences(raw)+'</b><span>تعداد جمله‌ها / سطرها</span></div><div class="analyzer-stat"><b>'+verbs.length+'</b><span>فعل‌های شناسایی‌شده</span></div><div class="analyzer-stat"><b>'+Object.keys(freq).length+'</b><span>واژه‌های یکتا</span></div></div><div class="analyzer-section"><h3>🔴 فعل‌ها</h3>'+taChips(verbs,'verb')+'</div><div class="analyzer-section"><h3>🟣 ضمیرها</h3>'+taChips(pronouns,'pronoun')+'</div><div class="analyzer-section"><h3>🟢 اسم‌ها و صفت‌های قابل تشخیص</h3>'+taChips(nouns,'')+'</div><div class="analyzer-section"><h3>🔁 واژه‌های تکراری</h3>'+(repeats.length?'<div class="analyzer-chips">'+repeats.map(([w,c])=>'<span class="analyzer-chip">'+taEsc(w)+' × '+c+'</span>').join('')+'</div>':'<span class="analyzer-empty">واژه تکراری پیدا نشد.</span>')+'</div><div class="analyzer-section"><h3>❔ واژه‌های نیازمند بررسی</h3>'+taChips(unknown,'unknown')+'</div><div class="analyzer-section"><h3>📋 بررسی کلمه‌به‌کلمه</h3>'+table+'</div>';out.classList.remove('hidden');status.textContent='تحلیل تمام شد. نتیجه به‌صورت محلی و بدون اینترنت ساخته شد.';}
 function fillTextAnalyzerExample(){$('textAnalyzerInput').value='ذَهَبَ الطّالِبُ إِلَى المَدْرَسَةِ. هُوَ يَقْرَأُ الكِتابَ وَيَكْتُبُ الدَّرسَ.';runTextAnalyzer()}
 function clearTextAnalyzer(){$('textAnalyzerInput').value='';$('textAnalyzerOutput').innerHTML='';$('textAnalyzerOutput').classList.add('hidden');$('textAnalyzerStatus').textContent='متن پاک شد.'}
-// صفحه آغازین: حداکثر سه ثانیه نمایش داده می‌شود و سپس بسته می‌شود.
-(function(){
- const loader=document.getElementById('startupLoader');
- if(!loader)return;
- let seconds=0;
- const el=document.getElementById('startupElapsed');
- const msg=document.getElementById('startupWaitText');
- const ticker=setInterval(()=>{
-   seconds++;
-   if(el)el.textContent='زمان انتظار: '+seconds+' ثانیه';
- },1000);
- const hideTimer=setTimeout(()=>{
-   clearInterval(ticker);
-   if(msg)msg.textContent='آماده شد!';
-   loader.classList.add('loader-hidden');
-   setTimeout(()=>{if(loader.parentNode)loader.remove()},500);
- },3000);
- // در صورت خروج زودهنگام صفحه، تایمرها پاک شوند.
- window.addEventListener('pagehide',()=>{clearInterval(ticker);clearTimeout(hideTimer)},{once:true});
-})();
 
 </script></body></html>
