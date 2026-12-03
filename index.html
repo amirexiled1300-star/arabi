@@ -973,7 +973,25 @@ function taChips(arr,cls){if(!arr.length)return '<span class="analyzer-empty">م
 function runTextAnalyzer(){const raw=$('textAnalyzerInput').value.trim(),status=$('textAnalyzerStatus'),out=$('textAnalyzerOutput');if(!raw){status.textContent='اول یک متن عربی وارد کن.';out.classList.add('hidden');return}if(!/[\u0621-\u064A]/.test(raw)){status.textContent='متنی که وارد کردی حروف عربی ندارد.';out.classList.add('hidden');return}const tokens=taTokenize(raw),norms=tokens.map(taNorm),freq={};norms.forEach(n=>freq[n]=(freq[n]||0)+1);const rows=tokens.map((w,i)=>({w,n:norms[i],type:taClassify(w)}));const verbs=[...new Set(rows.filter(x=>x.type==='فعل'||x.type==='احتمالاً فعل').map(x=>x.w))],pronouns=[...new Set(rows.filter(x=>x.type==='ضمیر').map(x=>x.w))],nouns=[...new Set(rows.filter(x=>x.type==='اسم'||x.type==='اسمِ احتمالی').map(x=>x.w))],unknown=[...new Set(rows.filter(x=>x.type==='نیازمند بررسی').map(x=>x.w))],repeats=Object.entries(freq).filter(([k,v])=>v>1).sort((a,b)=>b[1]-a[1]);const typeLabel=t=>t==='احتمالاً فعل'?'احتمال فعل':t;const table='<div class="tablewrap"><table class="analyzer-table"><thead><tr><th>کلمه</th><th>تشخیص الگوریتم</th><th>تکرار</th></tr></thead><tbody>'+rows.map(x=>'<tr><td dir="rtl"><b>'+taEsc(x.w)+'</b></td><td>'+taEsc(typeLabel(x.type))+'</td><td>'+freq[x.n]+'</td></tr>').join('')+'</tbody></table></div>';out.innerHTML='<div class="analyzer-stats"><div class="analyzer-stat"><b>'+tokens.length+'</b><span>تعداد واژه‌ها</span></div><div class="analyzer-stat"><b>'+taCountSentences(raw)+'</b><span>تعداد جمله‌ها / سطرها</span></div><div class="analyzer-stat"><b>'+verbs.length+'</b><span>فعل‌های شناسایی‌شده</span></div><div class="analyzer-stat"><b>'+Object.keys(freq).length+'</b><span>واژه‌های یکتا</span></div></div><div class="analyzer-section"><h3>🔴 فعل‌ها</h3>'+taChips(verbs,'verb')+'</div><div class="analyzer-section"><h3>🟣 ضمیرها</h3>'+taChips(pronouns,'pronoun')+'</div><div class="analyzer-section"><h3>🟢 اسم‌ها و صفت‌های قابل تشخیص</h3>'+taChips(nouns,'')+'</div><div class="analyzer-section"><h3>🔁 واژه‌های تکراری</h3>'+(repeats.length?'<div class="analyzer-chips">'+repeats.map(([w,c])=>'<span class="analyzer-chip">'+taEsc(w)+' × '+c+'</span>').join('')+'</div>':'<span class="analyzer-empty">واژه تکراری پیدا نشد.</span>')+'</div><div class="analyzer-section"><h3>❔ واژه‌های نیازمند بررسی</h3>'+taChips(unknown,'unknown')+'</div><div class="analyzer-section"><h3>📋 بررسی کلمه‌به‌کلمه</h3>'+table+'</div>';out.classList.remove('hidden');status.textContent='تحلیل تمام شد. نتیجه به‌صورت محلی و بدون اینترنت ساخته شد.';}
 function fillTextAnalyzerExample(){$('textAnalyzerInput').value='ذَهَبَ الطّالِبُ إِلَى المَدْرَسَةِ. هُوَ يَقْرَأُ الكِتابَ وَيَكْتُبُ الدَّرسَ.';runTextAnalyzer()}
 function clearTextAnalyzer(){$('textAnalyzerInput').value='';$('textAnalyzerOutput').innerHTML='';$('textAnalyzerOutput').classList.add('hidden');$('textAnalyzerStatus').textContent='متن پاک شد.'}
-// صفحه بارگذاری تا کامل‌شدن بارگذاری منابع صفحه نمایش داده می‌شود.
-(function(){let seconds=0;const timer=setInterval(()=>{seconds++;const el=document.getElementById('startupElapsed'),msg=document.getElementById('startupWaitText');if(el)el.textContent='زمان انتظار: '+seconds+' ثانیه';if(seconds>=12&&msg)msg.textContent='بارگذاری کمی طول کشیده؛ لطفاً کمی صبر کنید، برنامه هنوز در حال آماده‌سازی است.'},1000);function hide(){const box=document.getElementById('startupLoader');if(box){box.classList.add('loader-hidden');setTimeout(()=>box.remove(),550)}clearInterval(timer)}window.addEventListener('load',()=>setTimeout(hide,450),{once:true});if(document.readyState==='complete')setTimeout(hide,450);})();
+// صفحه آغازین: حداکثر سه ثانیه نمایش داده می‌شود و سپس بسته می‌شود.
+(function(){
+ const loader=document.getElementById('startupLoader');
+ if(!loader)return;
+ let seconds=0;
+ const el=document.getElementById('startupElapsed');
+ const msg=document.getElementById('startupWaitText');
+ const ticker=setInterval(()=>{
+   seconds++;
+   if(el)el.textContent='زمان انتظار: '+seconds+' ثانیه';
+ },1000);
+ const hideTimer=setTimeout(()=>{
+   clearInterval(ticker);
+   if(msg)msg.textContent='آماده شد!';
+   loader.classList.add('loader-hidden');
+   setTimeout(()=>{if(loader.parentNode)loader.remove()},500);
+ },3000);
+ // در صورت خروج زودهنگام صفحه، تایمرها پاک شوند.
+ window.addEventListener('pagehide',()=>{clearInterval(ticker);clearTimeout(hideTimer)},{once:true});
+})();
 
 </script></body></html>
