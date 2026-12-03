@@ -181,12 +181,12 @@ body.tab-hidden *,body.tab-hidden *:before,body.tab-hidden *:after{animation-pla
  <button class="drawer-item" onclick="openSettings()">🎨 تنظیمات و شخصی‌سازی</button>
  <button class="drawer-item" onclick="openInfo()">☷ اطلاعات برنامه و سازنده</button>
  <button class="drawer-explain" onclick="openDescription()">توضیحات برنامه</button>
- <div class="drawer-version">V1.0.71</div>
+ <div class="drawer-version">V1.0.70</div>
 </aside>
 <div id="appModal" class="app-modal hidden" role="dialog" aria-modal="true"><div class="app-modal-card"><button class="modal-x" onclick="closeAppModal()">×</button><div id="appModalContent"></div></div></div>
 <input id="profilePhotoInput" type="file" accept="image/*" class="hidden" onchange="saveProfilePhoto(event)">
 <button id="globalBack" class="global-back hidden" onclick="back()" aria-label="بازگشت به صفحه قبل">↩ بازگشت</button><main class="wrap">
-<header class="card hero"><button class="menu-trigger" type="button" onclick="openDrawer()" aria-label="باز کردن منو">☰</button><h1>ماجراجویی در دنیای زبان عربی</h1><p class="muted">آموزش، تمرین و یادگیری تعاملی عربی پایه‌های هفتم، هشتم و نهم</p><p class="creator">سازنده: امیرعلی زارع</p><p class="creator">دبیرستان آیت الله مشکینی</p><span class="tag">نسخه آموزشی نیمه آنلاین</span><div class="hero-version">V1.0.71</div></header>
+<header class="card hero"><button class="menu-trigger" type="button" onclick="openDrawer()" aria-label="باز کردن منو">☰</button><h1>ماجراجویی در دنیای زبان عربی</h1><p class="muted">آموزش، تمرین و یادگیری تعاملی عربی پایه‌های هفتم، هشتم و نهم</p><p class="creator">سازنده: امیرعلی زارع</p><p class="creator">دبیرستان آیت الله مشکینی</p><span class="tag">نسخه آموزشی نیمه آنلاین</span><div class="hero-version">V1.0.70</div></header>
 <section id="home" class="card"><h2>بخش‌های آموزشی</h2><p class="muted">برای شروع، یکی از مجموعه‌های آموزشی را انتخاب کن. برای راهنمای هر بخش، روی علامت تعجب کنار آن بزن. سؤال‌های اشتباه نیز در دفترچه اشتباهات ذخیره می‌شوند.</p><div class="grid home-groups">
 <div class="tile-wrap"><button class="tile" onclick="go('rulesHome')"><b>📘 آموزش قواعد عربی</b><small>آموزش آفلاین قواعد پایه‌های هفتم، هشتم و نهم همراه با آزمون</small></button><button class="info-dot" aria-label="راهنمای آموزش قواعد" onclick="showInfo(event,'rules')">!</button></div>
 <div class="tile-wrap"><button class="tile" onclick="go('practice')"><b>📝 حل سؤالات و تمرین</b><small>تمرین اختصاصی درس‌های ۱ تا ۱۰ عربی نهم در شش بخش و سه سطح</small></button><button class="info-dot" aria-label="راهنمای حل سؤال و تمرین" onclick="showInfo(event,'practice')">!</button></div>
@@ -870,7 +870,7 @@ function openDrawer(){const d=$('appDrawer');$('drawerShade').classList.remove('
 function closeDrawer(){const d=$('appDrawer');d.classList.remove('open');d.setAttribute('aria-hidden','true');$('drawerShade').classList.add('hidden')}
 function closeAppModal(){$('appModal').classList.add('hidden')}
 function showAppModal(html){$('appModalContent').innerHTML=html;$('appModal').classList.remove('hidden')}
-function openInfo(){closeDrawer();showAppModal(`<h2>اطلاعات برنامه</h2><p><b>نام برنامه:</b> ماجراجویی در دنیای زبان عربی</p><p><b>سازنده:</b> امیرعلی زارع</p><p><b>نسخه:</b> V1.0.71</p><div class="setting-actions"><a class="primary" style="text-align:center;text-decoration:none;padding:11px;border-radius:12px;flex:1" href="https://eitaa.com/Zare_1300" target="_blank" rel="noopener">رفتن به صفحه ایتا سازنده ↗</a><button class="secondary" onclick="copyEitaa()">کپی لینک ایتا</button></div><p id="copyStatus" class="muted"></p>`)}
+function openInfo(){closeDrawer();showAppModal(`<h2>اطلاعات برنامه</h2><p><b>نام برنامه:</b> ماجراجویی در دنیای زبان عربی</p><p><b>سازنده:</b> امیرعلی زارع</p><p><b>نسخه:</b> V1.0.70</p><div class="setting-actions"><a class="primary" style="text-align:center;text-decoration:none;padding:11px;border-radius:12px;flex:1" href="https://eitaa.com/Zare_1300" target="_blank" rel="noopener">رفتن به صفحه ایتا سازنده ↗</a><button class="secondary" onclick="copyEitaa()">کپی لینک ایتا</button></div><p id="copyStatus" class="muted"></p>`)}
 function copyEitaa(){const link='https://eitaa.com/Zare_1300';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(()=>$('copyStatus').textContent='لینک ایتا کپی شد.').catch(()=>fallbackCopy(link))}else fallbackCopy(link)}
 function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');$('copyStatus').textContent='لینک ایتا کپی شد.'}catch(e){$('copyStatus').textContent=t}a.remove()}
 function refreshProfile(){const name=localStorage.getItem('arabicProfileName')||'کاربر';$('drawerUser').textContent=name;const photo=localStorage.getItem('arabicProfilePhoto');$('drawerAvatar').innerHTML=photo?`<img src="${photo}" alt="تصویر کاربر">`:'👤'}
@@ -926,7 +926,7 @@ function openDescription(){closeDrawer();showAppModal(`<h2>توضیحات برن
  <section class="description-section"><h3>💾 ذخیره و ادامه یادگیری</h3><p>امکان ثبت پیشرفت، ساخت چند ذخیره، بازیابی و حذف جداگانه ذخیره‌ها وجود دارد. دفترچه اشتباهات برای مرور پاسخ‌های نادرست و پیگیری یادگیری طراحی شده است. بازنشانی بازی پیشرفت آموزشی را بازنشانی می‌کند، اما ذخیره‌های مستقل، نام و تصویر پروفایل و تنظیمات شخصی‌سازی را نگه می‌دارد.</p></section>
  <section class="description-section"><h3>🎨 شخصی‌سازی</h3><p>می‌توانی رنگ‌بندی، فونت، اندازه و ضخامت نوشته‌ها، اندازه دکمه‌ها، گردی گوشه‌ها، فاصله خطوط، عرض محتوا، ظاهر کادرها، سایه‌ها، انیمیشن‌ها و حالت فشرده کارت‌ها را تغییر بدهی. این تنظیمات روی همان دستگاه ذخیره می‌شوند.</p></section>
  <section class="description-section"><h3>👤 پروفایل و حساب کاربری</h3><p>در حال حاضر نام کاربری و تصویر پروفایل فقط به‌صورت محلی روی همان دستگاه ذخیره می‌شوند. ساخت حساب آنلاین، همگام‌سازی بین دستگاه‌ها و مسابقات اینترنتی هنوز در برنامه فعال نشده‌اند.</p></section>
- <section class="description-section"><h3>ℹ️ نسخه و خروجی</h3><p><b>نسخه برنامه:</b> V1.0.71</p><p>تا این مرحله، ۶۹ بار از برنامه خروجی گرفته شده است.</p></section>
+ <section class="description-section"><h3>ℹ️ نسخه و خروجی</h3><p><b>نسخه برنامه:</b> V1.0.70</p><p>تا این مرحله، ۶۹ بار از برنامه خروجی گرفته شده است.</p></section>
  <p class="rights-note">کلیه حقوق مادی و معنوی این اثر و محتوای اختصاصی آن متعلق به سازنده، امیرعلی زارع است. هرگونه استفاده یا بازنشر باید با رعایت حقوق پدیدآورنده انجام شود.</p>
  <p class="muted">این برنامه به‌صورت آفلاین و تعاملی طراحی شده است.</p>`)}
 // نوار پیمایش کناری قابل کشیدن برای جابه‌جایی سریع در صفحه
